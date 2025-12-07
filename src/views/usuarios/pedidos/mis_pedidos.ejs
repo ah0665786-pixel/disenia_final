@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Pedidos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f8fa;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        table th {
+            background: #4CAF50;
+            padding: 12px;
+            color: white;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .estado {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .pendiente { background: #ffc107; }
+        .en_proceso { background: #17a2b8; }
+        .entregado { background: #28a745; }
+        .cancelado { background: #dc3545; }
+
+        .btn-detalles {
+            text-decoration: none;
+            background: #2196F3;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Mis pedidos</h1>
+
+    <% if (pedidos.length === 0) { %>
+        <p>No tienes pedidos todavía.</p>
+    <% } else { %>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+
+        <% pedidos.forEach(p => { %>
+            <tr>
+                <td>#<%= p.id_pedido %></td>
+                <td><%= p.fecha_pedido.toLocaleString() %></td>
+                <td>$<%= Number(p.total).toFixed(2) %></td>
+                <td>
+                    <span class="estado <%= p.estado %>">
+                        <%= p.estado %>
+                    </span>
+                </td>
+                <td>
+                    <a href="/pedido/<%= p.id_pedido %>" class="btn-detalles">
+                        Ver detalles
+                    </a>
+                </td>
+            </tr>
+        <% }) %>
+    </table>
+
+    <% } %>
+</div>
+
+</body>
+</html>

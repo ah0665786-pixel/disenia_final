@@ -19,7 +19,7 @@
             color: white;
             padding: 20px;
             position: fixed;
-            width: 220px;
+            width: 260px;
         }
 
         .sidebar a {
@@ -36,7 +36,7 @@
         }
 
         .content {
-            margin-left: 240px;
+            margin-left: 280px;
             padding: 20px;
         }
 
@@ -48,16 +48,21 @@
 </head>
 <body>
 
-    <div class="sidebar">
-        <h2>Administración</h2>
-        <a href="/admin/dashboard">Dashboard</a>
-        <a href="/usuarios">Usuarios</a>
-        <a href="/productos">Productos</a>
-        <a href="/pedidos">Pedidos</a>
-        <a href="/suscripciones">Suscripciones</a>
-        <a href="/colaboradores">Colaboradores</a>
-        <a href="/logout" class="mt-4">Cerrar sesión</a>
+<div class="sidebar">
+    <div style="text-align:center; margin-bottom:20px;">
+        <img src="/images/logo.png" alt="Logo" style="width:100%; max-width:150px; height:auto;">
     </div>
+
+    <h2>Administración</h2>
+
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/usuarios">Usuarios</a>
+    <a href="/productos">Productos</a>
+    <a href="/pedidos">Pedidos</a>
+    <a href="/suscripciones">Suscripciones</a>
+    <a href="/colaboradores">Colaboradores</a>
+    <a href="/logout" class="mt-4">Cerrar sesión</a>
+</div>
 
     <div class="content">
         <h1 class="mb-4">Dashboard</h1>

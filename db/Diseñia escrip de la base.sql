@@ -96,6 +96,17 @@ CREATE TABLE feedback (
     FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido) ON DELETE CASCADE
 );
 
+CREATE TABLE pedidos_detalle (
+    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
+    id_pedido INT,
+    id_producto INT,
+    cantidad INT NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    
+    FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido) ON DELETE CASCADE,
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+);
+
 -- 🔟 Datos iniciales opcionales (puedes modificarlos o quitarlos)
 INSERT INTO productos (nombre, descripcion, tipo, precio, tiempo_entrega)
 VALUES
@@ -104,7 +115,24 @@ VALUES
 ('Plantilla Redes Sociales', 'Plantilla editable para publicaciones en Instagram o Facebook.', 'plantilla', 150.00, '24h'),
 ('Suscripción Premium', 'Acceso mensual a diseños ilimitados y soporte prioritario.', 'suscripción', 999.00, 'mensual');
 
+SHOW COLUMNS FROM usuarios;
+
 -- ✅ Verificación final
 SHOW TABLES;
 
-/* char de 32, telefono, nombre, correo, clave, tipo ¨*/
+-- 👤 Crear usuario del proyecto Diseñia
+CREATE USER IF NOT EXISTS 'disenia_user'@'localhost'
+IDENTIFIED BY 'disenia123';
+
+GRANT ALL PRIVILEGES ON disenia_db.* TO 'disenia_user'@'localhost';
+FLUSH PRIVILEGES;
+
+DROP USER IF EXISTS 'disenia_user'@'localhost';
+
+CREATE USER 'disenia_user'@'localhost'
+IDENTIFIED WITH mysql_native_password BY 'disenia123';
+
+GRANT ALL PRIVILEGES ON disenia_db.* TO 'disenia_user'@'localhost';
+
+FLUSH PRIVILEGES;
+

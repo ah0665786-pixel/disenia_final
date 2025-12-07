@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido Confirmado</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f8fa;
+            margin: 0;
+        }
+
+        .confirm-container {
+            max-width: 600px;
+            margin: 5rem auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .pedido-id {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f1f4f6;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .primary-btn {
+            display: block;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        .secondary-btn {
+            display: block;
+            margin-top: 1rem;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .icon {
+            font-size: 4rem;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="confirm-container">
+    <div class="icon">✔</div>
+    <h1>¡Pedido realizado con éxito!</h1>
+
+    <p>Tu pedido ha sido recibido y está siendo procesado.</p>
+
+    <div class="pedido-id">
+        Número de pedido: <strong>#<%= pedido_id %></strong>
+    </div>
+
+    <a href="/mis-pedidos" class="primary-btn">Ver mis pedidos</a>
+    <a href="/productos" class="secondary-btn">Seguir comprando</a>
+</div>
+
+</body>
+</html>

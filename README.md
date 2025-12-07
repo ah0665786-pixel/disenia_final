@@ -1,22 +1,117 @@
 # Proyecto Diseñia - Servicios de Diseño Digital con IA
 
-## 1. Requisitos
+## Requisitos
 - Node.js v22.21.0 o superior
 - MySQL 8.0
 - MySQL Workbench (opcional)
+
+
+# Disenia Conexión – Sistema de Gestión y Pedidos
+
+Disenia Conexión es una plataforma web desarrollada con **Node.js, Express y MySQL**, diseñada para gestionar usuarios, productos, pedidos, suscripciones y colaboradores.  
+Cuenta con un panel administrativo completo, control de sesiones y roles de usuario, así como un módulo de pedidos que permite seleccionar múltiples productos por compra.
+
+---
+## Características principales
+
+###  Autenticación y Roles
+- Inicio de sesión con correo y contraseña.
+- Contraseñas encriptadas con **bcrypt**.
+- Manejo de sesión con **express-session**.
+- Roles disponibles:
+  - **Administrador**
+  - **Colaborador**
+  - **Cliente**
+
+###  Dashboard Administrativo
+Incluye estadísticas:
+- Total de usuarios
+- Total de productos
+- Total de pedidos
+- Total de suscripciones
+- Total de colaboradores
+
+Además, cuenta con un diseño limpio en EJS + Bootstrap.
+
+###  Sistema de Productos
+- CRUD completo (crear, editar, eliminar).
+- Imágenes alojadas en `/public/images`.
+
+###  Sistema de Pedidos
+- Permite agregar múltiples productos a un pedido.
+- Modelo tipo `pedido_detalle` para manejar N productos por compra.
+- Visualización de pedidos y su contenido.
+
+###  Gestión de Usuarios
+- Crear nuevos usuarios desde el panel o mediante registro externo.
+- Roles configurables.
+- Seguridad mediante middleware de autenticación.
+
+###  Suscripciones
+- Registro y listado de suscriptores.
+
+
+---
+
+##  Tecnologías Utilizadas
+
+- **Node.js**
+- **Express**
+- **MySQL**
+- **bcryptjs**
+- **express-session**
+- **EJS**
+- **Bootstrap 5**
+- **Nodemon** (desarrollo)
+
+---
+
+##  Instalación y Configuración
+
+###  Clonar el repositorio
+```bash
+git clone https://github.com/tuusuario/proyecto-disenia-conexion.git
+cd proyecto-disenia-conexion
 
 ## 2. Instalación de dependencias
 En la raíz del proyecto, ejecutar:
 ```bash
 npm install
 
-# Instrucciones de instalación y configuración - Proyecto Diseñia
 
-## 1️⃣ Crear la base de datos
+## Base de datos 
+Configurar base de datos
 
-1. Abrir MySQL o MySQL Shell con un usuario con permisos suficientes (por ejemplo `root`).
+Crear una BD en MySQL y ejecutar las tablas requeridas:
 
-2. Ejecutar el script de base de datos que se encuentra en la carpeta `db`:
+Tabla usuarios
+
+Tabla productos
+
+Tabla pedidos
+
+Tabla pedido_detalle
+
+Tabla suscripciones
+
+Tabla colaboradores
+
+Configurar los datos de conexión en config/db.js:
+
+module.exports = pool = mysql.createPool({
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'disenia_conexion'
+});
+
+Iniciar el servidor
+npm start
+
+
+O en desarrollo:
+
+npm run dev
 
 ```sql
 -- Crear la base de datos (si no existe)
@@ -55,4 +150,6 @@ Nota
 
 Asegúrate de que la carpeta db contiene tanto el script SQL (disenia_db.sql) como el diagrama (disenia_db.mwb).
 
-La carpeta src debe incluir middleware, routes, controllers y models para que la aplicación funcione correctamente.
+Autor
+
+Proyecto desarrollado por Angel Mauricio Hernandez Ruiz 

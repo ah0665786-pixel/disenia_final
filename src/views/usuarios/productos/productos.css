@@ -1,82 +1,119 @@
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
     margin: 0;
     padding: 0;
 }
 
 header {
-    background-color: #4a90e2;
+    background-color: #4a69bd;
     color: white;
-    padding: 1rem;
+    padding: 20px;
     text-align: center;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 2rem auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-}
-
-.card {
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    padding: 1rem;
-    transition: transform 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.card h2 {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-    color: #333;
-}
-
-.card p {
-    margin: 0.3rem 0;
-}
-
-.activo {
-    color: green;
-    font-weight: bold;
-}
-
-.inactivo {
-    color: red;
-    font-weight: bold;
-}
-
-.card-actions {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: space-between;
-}
-
-.card-actions a {
-    text-decoration: none;
-    color: white;
-    background-color: #4a90e2;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    transition: background-color 0.2s;
-}
-
-.card-actions a:hover {
-    background-color: #357ab8;
 }
 
 .back-button {
     display: inline-block;
-    margin-bottom: 1rem;
-    text-decoration: none;
-    background-color: #f39c12;
+    background-color: #38ada9;
     color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.activo {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.inactivo {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.card-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-edit {
+    background-color: #f1c40f;
+    padding: 8px 12px;
+    color: black;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.btn-delete {
+    background-color: #e74c3c;
+    padding: 8px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* CARRITO */
+.carrito-form {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cantidad-input {
+    width: 60px;
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.btn-carrito {
+    flex: 1;
+    background-color: #4a69bd;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-carrito:hover {
+    background-color: #3c54a0;
+}
+
+.btn-carrito {
+    padding: 6px 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-carrito:hover {
+    background: #218838;
 }

@@ -10,6 +10,13 @@
     <h1>Productos</h1>
 </header>
 
+<% if (usuario && usuario.tipo === 'admin') { %>
+<div style="max-width:1200px;margin:2rem auto;">
+    <a href="/productos/create" class="btn-crear">➕ Crear Nuevo Producto</a>
+</div>
+<% } %>
+
+
 <div class="container">
     <% productos.forEach(p => { %>
         <div class="card">
@@ -17,12 +24,24 @@
             <p><strong>Tipo:</strong> <%= p.tipo %></p>
             <p><strong>Precio:</strong> $<%= Number(p.precio).toFixed(2) %></p>
             <p><strong>Tiempo de entrega:</strong> <%= p.tiempo_entrega %></p>
-            <p><strong>Estado:</strong> <span class="<%= p.estado === 'activo' ? 'activo' : 'inactivo' %>"><%= p.estado %></span></p>
+            <p><strong>Estado:</strong> 
+                <span class="<%= p.estado === 'activo' ? 'activo' : 'inactivo' %>">
+                    <%= p.estado %>
+                </span>
+            </p>
 
             <div class="card-actions">
                 <a href="/productos/edit/<%= p.id_producto %>">Editar</a>
                 <a href="/productos/delete/<%= p.id_producto %>" onclick="return confirm('¿Seguro que deseas eliminar este producto?')">Eliminar</a>
             </div>
+
+            <form action="/carrito/agregar" method="POST" style="margin-top: 10px;">
+                <input type="hidden" name="producto_id" value="<%= p.id_producto %>">
+                <input type="number" name="cantidad" value="1" min="1" required style="width: 60px;">
+                <button type="submit" class="btn-carrito">Agregar al carrito 🛒</button>
+            </form>
+           
+
         </div>
     <% }) %>
 </div>

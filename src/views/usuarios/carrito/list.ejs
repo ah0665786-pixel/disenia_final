@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Carrito</title>
+    <link rel="stylesheet" href="/usuarios/productos/productos.css">
+
+    <style>
+        .carrito-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .carrito-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .carrito-info {
+            flex-grow: 1;
+        }
+
+        .carrito-info h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .carrito-actions a {
+            color: red;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .total-box {
+            text-align: right;
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            font-size: 1.2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-decoration: none;
+        }
+
+        .checkout-btn:hover {
+            background: #43A047;
+        }
+
+        .empty-msg {
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 1.5rem;
+            color: #555;
+        }
+
+        .back-button {
+            margin-top: 1rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mi Carrito</h1>
+</header>
+
+<div class="carrito-container">
+
+    <% if (carrito.length === 0) { %>
+        <p class="empty-msg">Tu carrito está vacío 🛒</p>
+        <a href="/productos" class="back-button">← Ver productos</a>
+    <% } else { %>
+
+        <% carrito.forEach(item => { %>
+            <div class="carrito-item">
+                <div class="carrito-info">
+                    <h3><%= item.nombre %></h3>
+                    <p>Precio: $<%= item.precio.toFixed(2) %></p>
+                    <p>Cantidad: <strong><%= item.cantidad %></strong></p>
+                    <p>Subtotal: $<%= (item.precio * item.cantidad).toFixed(2) %></p>
+                </div>
+
+                <div class="carrito-actions">
+                    <a href="/carrito/eliminar/<%= item.id_producto %>">Eliminar</a>
+                </div>
+            </div>
+        <% }) %>
+
+        <div class="total-box">
+            Total: $
+            <%= carrito.reduce((a, p) => a + p.precio * p.cantidad, 0).toFixed(2) %>
+        </div>
+
+        <form action="/carrito/checkout" method="POST">
+            <button class="checkout-btn">Finalizar compra</button>
+        </form>
+
+        <a href="/productos" class="back-button">← Seguir comprando</a>
+
+    <% } %>
+
+</div>
+
+</body>
+</html>
